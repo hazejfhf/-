@@ -1,0 +1,115 @@
+[
+  {
+    "name": "products",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "name", "type": "text", "required": true, "max": 140 },
+      { "name": "slug", "type": "text", "max": 140 },
+      { "name": "brand", "type": "text", "max": 80 },
+      {
+        "name": "category",
+        "type": "select",
+        "maxSelect": 1,
+        "values": ["women", "men", "kids", "shoes", "bags", "accessories"]
+      },
+      { "name": "price", "type": "number", "required": true, "min": 0 },
+      { "name": "old_price", "type": "number", "min": 0 },
+      { "name": "rating", "type": "number", "min": 0, "max": 5 },
+      { "name": "reviews", "type": "number", "min": 0 },
+      { "name": "image_url", "type": "text", "max": 400 },
+      {
+        "name": "image",
+        "type": "file",
+        "maxSelect": 1,
+        "maxSize": 5242880,
+        "mimeTypes": ["image/jpeg", "image/png", "image/webp", "image/gif"]
+      },
+      { "name": "badge", "type": "text", "max": 60 },
+      { "name": "colors", "type": "json", "maxSize": 4000 },
+      { "name": "sizes", "type": "json", "maxSize": 4000 },
+      { "name": "description", "type": "text", "max": 4000 },
+      { "name": "features", "type": "json", "maxSize": 4000 },
+      { "name": "stock", "type": "number", "min": 0 },
+      { "name": "sold", "type": "number", "min": 0 },
+      { "name": "fast_delivery", "type": "bool" },
+      { "name": "active", "type": "bool" },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "orders",
+    "type": "base",
+    "listRule": null,
+    "viewRule": null,
+    "createRule": "",
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "order_no", "type": "text", "max": 40 },
+      { "name": "customer_name", "type": "text", "max": 80 },
+      { "name": "phone", "type": "text", "max": 24 },
+      { "name": "city", "type": "text", "max": 60 },
+      { "name": "address", "type": "text", "max": 300 },
+      { "name": "notes", "type": "text", "max": 500 },
+      { "name": "items", "type": "json", "maxSize": 20000 },
+      { "name": "subtotal", "type": "number", "min": 0 },
+      { "name": "shipping", "type": "number", "min": 0 },
+      { "name": "discount", "type": "number", "min": 0 },
+      { "name": "total", "type": "number", "min": 0 },
+      { "name": "coupon", "type": "text", "max": 40 },
+      {
+        "name": "status",
+        "type": "select",
+        "maxSelect": 1,
+        "values": ["new", "processing", "shipped", "delivered", "cancelled"]
+      },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "settings",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "store_name", "type": "text", "max": 60 },
+      { "name": "tagline", "type": "text", "max": 60 },
+      { "name": "announcement", "type": "text", "max": 200 },
+      { "name": "hero_title", "type": "text", "max": 120 },
+      { "name": "hero_subtitle", "type": "text", "max": 400 },
+      { "name": "shipping_fee", "type": "number", "min": 0 },
+      { "name": "free_shipping_limit", "type": "number", "min": 0 },
+      { "name": "support_phone", "type": "text", "max": 30 },
+      { "name": "store_open", "type": "bool" },
+      { "name": "gift_note", "type": "text", "max": 400 },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  },
+  {
+    "name": "coupons",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": null,
+    "updateRule": null,
+    "deleteRule": null,
+    "fields": [
+      { "name": "code", "type": "text", "required": true, "max": 40 },
+      { "name": "percent", "type": "number", "min": 1, "max": 90 },
+      { "name": "active", "type": "bool" },
+      { "name": "created", "type": "autodate", "onCreate": true, "onUpdate": false },
+      { "name": "updated", "type": "autodate", "onCreate": true, "onUpdate": true }
+    ]
+  }
+]
